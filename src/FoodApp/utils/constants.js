@@ -1,0 +1,9 @@
+export const RESTAURANT_CARD_IMG_URL = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
+export const LOGO_URL = "https://img.magnific.com/free-vector/food-shopping-logo-template-design_460848-10299.jpg";
+
+// const constants = {
+//   RESTAURANT_CARD_IMG_URL,
+//   LOGO_URL
+// };
+
+// export default constants;

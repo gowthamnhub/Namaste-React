@@ -552,19 +552,30 @@ Config Driven UI:
 	
 Chapter 04- Talk is cheap, show me the code!
 Assignment
-● Is JSX mandatory for React?
-● Is ES6 mandatory for React?
+● Is JSX mandatory for React? - no it helps for better readability.
+● Is ES6 mandatory for React? - no.
 ● {TitleComponent} vs {<TitleComponent/>} vs
 {<TitleComponent></TitleComponent>} in JSX
-● How can I write comments in JSX?
+	- {TitleComponent} - this will throw error, as to render component we should do TitleComponent() or by <TitleComponent/> 
+	- {<TitleComponent/>} and {<TitleComponent></TitleComponent>} - these both are same just diff syntax renders component.
+● How can I write comments in JSX?  by /**/
 ● What is <React.Fragment></React.Fragment> and <></> ?
 ● What is Virtual DOM?
+	- it is React / JS object representation of Actual DOM.
+	- helps to perform diffing quickly for current virtual dom vs prev virtual dom.
+	
 ● What is Reconciliation in React?
+	- Reconciliation is process of finding difference to update the component accordingly.
+	
 ● What is React Fiber?
+	- It is the ongoing implementation of performing reconcilation of page.
+	
 ● Why we need keys in React? When do we need keys in React?
+	- for rerendering the components, unique keys help react to identify if this component is new/existing to optimize page rendering.
 ● Can we use index as keys in React?
-● What is props in React? Ways to
-● What is a Config Driven UI ?
+	- we can use, but it is not recommended, as if new data comes from backend in different, then it can re-render unnecessarily and performance hit is still possible.
+● What is props in React? - arguments passed to a react component from another component.
+● What is a Config Driven UI ? - based on backend data, UI would be rendered showing different data/sections.
 Coding Assignment:
 ● Build a Food Ordering App
 ○ Think of a cool name for your app
@@ -592,5 +603,141 @@ References
 https://robinpokorny.com/blog/index-as-a-key-is-an-anti-pattern/	
 	
 		
+Episode - 5
+------------
+	Whatever React can do, yes any other UI framework / even plain HTML, CSS, JS.... 
+	But using a framework helps to write clean code, developer friendly, and framework/library can help optimizing some other things in the backend to help make pages load faster.
+
+	Exporting and Importing components:
+	------------------------------------	
+		There are two types of export and import;
+			- Default export and import 
+			- Named export and import (when we need to export multiple components from same file.)
+			
+		Eg:	
+			Default:
+				export default Component;
+				import Component from "./path"
+				
+			Named: 
+				export const ComponentName = {};
+				import {ComponentName} from "./path";
+				import {ComponentName1, ComponentName2} from "./path";
+				
 	
+	When  we have both default and named exports in a file, it can be imported like this;
+		Eg: 
+			import Header, {Header2} from "./Header";
+			
+How do we make the React pages dynamic?
+----------------------------------------
+	Currently in our food app itself, page is powered by data from backend (mockData). 
+	And if suppose we have a button - Top Rated Restaurants -> on click of it, it should display only Restaurants rated above 4.0. 
+	But with just filter logic, it will not re-render the page. React / any framework for that matter will update the page efficiently based on the data instead of we developers write the logic by ourselves.
+	All frameworks like React/Angular/Vue are trying to do this tight coupling between data and UI shown in efficient manner.
 	
+	This is where React Hooks comes in picture. All hooks are in a normal JS utility functions (behind the scene) provided by React to us.
+	
+	Two commonly used Hooks:
+		> useState() - makes a normal variable a super powerful state variable.
+				> it helps to keep the UI in sync with data.
+				> maintains the state of the component.
+				
+		> useEffect() - 
+		
+		
+	Whenever a state variable updates, react re-renders the component.
+	Re-render:
+		> update the component and redisplay the component in UI.
+		> This rerendering of DOM is where React makes it very quick and efficient way. React is very good at DOM operations.
+		
+VIRTUAL DOM:
+------------
+	Representation of Actual DOM.
+	Basically it would have React elements (JS objects) representation of Actual DOM(Html).
+	
+
+RECONCILIATION ALGORITHM (REACT FIBER):
+-----------------------------------------
+	It does perform DIFFING of Updated Virtual Dom and Previous Virtual Dom (js objects) and finding diff on js objects is easier than finding diff on HTML elements.
+	Hence React can perform reconcilation (diff) faster and only performs the update on diff.	
+	React Fiber is the latest ongoing implementation of perform reconcilation and help render/re-render faster.
+	
+Infact syntax of useState is a normal basic destructuring of array in js.
+	const [restaurantsList, setRestaurantsList] = useState(restaurants);
+	
+	is same as below;
+	
+    /*
+        const arr = useState(restaurants);
+        const restaurantsList = arr[0];
+        const setRestaurantsList = arr[1];
+    */ 		
+			
+				
+Chapter 05- Let's get Hooked!
+Assignment
+● What is the difference between Named Export, Default export and * as export?
+	- the way we import named or default will be different, named will use {name}, default simply name from "./path".
+	- Named exports helps to allow multiple components to be exported from a file.
+	
+● What is the importance of config.js file
+● What are React Hooks?
+	- special js functions provided by React.
+● Why do we need a useState Hook?
+	- helps to make a normal variable a powerful state variable.
+	- to maintain the state of the component.
+	
+Coding Assignment:
+● Clean up your code
+● Create a Folder Structure for your app
+● Make different files for each Components
+● Create a config file
+● Use all types of import and export
+● Create a Search Box in your App
+● Use useState to create a variable and bind it to the input box
+● Try to make your search bar work
+References
+● Code Link- https://bitbucket.org/namastedev/namaste-react-live/src/master	
+
+Episode - 6
+-----------
+Exploring the world. 
+	> Monolith - big project with all parts of system in same repository.
+	> Microservices - small projects in separate repo, connects to each other in runtime to form a system.
+		> connecting over network.
+
+	In our case food app, if this is a separate UI service, then it would be connecting to API/BE service to form the system.
+
+	For consuming APIs there are two approaches followed, but from React UI we prefer 2nd approach.
+		1. On page load -> call API -> once API completes -> show UI. 
+			> UI is kind of frozen until API completes.
+		2. On page load -> render UI -> call API -> API completes -> re-render UI with data loaded.
+			> UI layout is loaded, but again updates the data once API is completed.
+			> it is kinda give better UX (user experience).
+			> React is very efficient for render/re-renderings, so we render a page twice is not an issue at all.
+	
+	This is where the next hook helps to call api after component is rendered. useEffect().
+	
+	Eg:
+	
+			useEffect(() => {}, []);
+			
+			useEffect(() => {
+				console.log("useEffect called");
+				fetchData();
+			}, []);
+			
+		const fetchData = async () => { 
+			const response = await fetch("https://www.swiggy.com/dapi/restaurants/list/v5?lat=11.098425&lng=77.34832449999999&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING");//Live swiggy api.
+			const resData = await response.json();
+			console.log("Fetched Data:", resData);
+			console.log("Restaurants List:", resData?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle?.restaurants || []);
+			setRestaurantsList(resData?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle?.restaurants || []);
+		}
+	
+	When the api is still loading, we use to show Loading... but that is a outdated way of doing, the latest standard practice is to use something called as Shimmer UI - kind of showing fake UI until the actual UI loads, like showing empty cards, until actual cards displays after API loaded.
+	
+	Rendering a component means - calling the function component once again to load.
+		Eg: Login button name has to change to "Logout" on click, but using normal variable React will not know there is an update to the component and it has to re-render. 
+		We can useState variable, on click if we update state variable, the component re-renders with updated details.
